@@ -13,13 +13,12 @@
      testOptions {
          unitTests {
              isIncludeAndroidResources = true
-@@ -177,5 +171,4 @@ tasks.register("downloadPrebuilt") {
+@@ -175,5 +159,4 @@ tasks.register("downloadPrebuilt") {
          arches.forEach { (arch, checksum) ->
              val downloadTo = "src/main/cpp/bootstrap-${arch}.zip"
              val url = "https://github.com/termux-play-store/termux-packages/releases/download/bootstrap-${bootstrapVersion}/bootstrap-${arch}.zip"
--            downloadFile(projectDir, downloadTo, url, checksum)
+-            downloadFile(downloadTo, url, checksum)
          }
-+++ a/termux-app/src/main/java/com/termux/app/TermuxInstaller.java
 +++ b/termux-app/src/main/java/com/termux/app/TermuxInstaller.java
 @@ -6,6 +6,8 @@ import android.app.ProgressDialog;
  import android.content.Context;
